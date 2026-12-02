@@ -4,12 +4,10 @@ import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.tags.TagEntry;
-import net.minecraft.tags.TagLoader;
+import net.minecraft.tags.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
-import net.minecraft.world.level.EmptyBlockGetter;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -18,15 +16,13 @@ import org.zeith.hammerlib.api.items.ITabItem;
 import org.zeith.hammerlib.event.recipe.BuildTagsEvent;
 import org.zeith.hammerlib.util.mcf.Resources;
 import org.zeith.multipart.api.item.IMultipartPlacerItem;
-import org.zeith.multipart.api.placement.PartPlacement;
-import org.zeith.multipart.api.placement.PlacedPartConfiguration;
+import org.zeith.multipart.api.placement.*;
 import org.zeith.multipart.microblocks.HammerMicroblocks;
 import org.zeith.multipart.microblocks.api.MicroblockType;
 import org.zeith.multipart.microblocks.api.data.MicroblockComponent;
 import org.zeith.multipart.microblocks.api.tile.MicroblockState;
 import org.zeith.multipart.microblocks.contents.multipart.MicroblockPartDefinition;
-import org.zeith.multipart.microblocks.init.PartDefinitionsHM;
-import org.zeith.multipart.microblocks.init.TagsHM;
+import org.zeith.multipart.microblocks.init.*;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -36,71 +32,72 @@ public class ItemMicroblock
 		implements IMultipartPlacerItem, ITabItem
 {
 	public static final List<Block> LIMITED_TAB_SELECTION = Util.make(new ArrayList<>(), lst ->
-	{
-		lst.add(Blocks.STONE);
-		lst.add(Blocks.DIRT);
-		lst.add(Blocks.GRASS_BLOCK);
-		
-		lst.add(Blocks.OAK_PLANKS);
-		lst.add(Blocks.SPRUCE_PLANKS);
-		lst.add(Blocks.BIRCH_PLANKS);
-		lst.add(Blocks.JUNGLE_PLANKS);
-		lst.add(Blocks.ACACIA_PLANKS);
-		lst.add(Blocks.DARK_OAK_PLANKS);
-		lst.add(Blocks.MANGROVE_PLANKS);
-		lst.add(Blocks.CHERRY_PLANKS);
-		lst.add(Blocks.BAMBOO_PLANKS);
-		lst.add(Blocks.CRIMSON_PLANKS);
-		lst.add(Blocks.WARPED_PLANKS);
-		
-		lst.add(Blocks.IRON_BLOCK);
-		lst.add(Blocks.GOLD_BLOCK);
-		lst.add(Blocks.DIAMOND_BLOCK);
-		lst.add(Blocks.EMERALD_BLOCK);
-		lst.add(Blocks.LAPIS_BLOCK);
-		
-		lst.add(Blocks.WHITE_WOOL);
-		lst.add(Blocks.ORANGE_WOOL);
-		lst.add(Blocks.MAGENTA_WOOL);
-		lst.add(Blocks.LIGHT_BLUE_WOOL);
-		lst.add(Blocks.YELLOW_WOOL);
-		lst.add(Blocks.LIME_WOOL);
-		lst.add(Blocks.PINK_WOOL);
-		lst.add(Blocks.GRAY_WOOL);
-		lst.add(Blocks.LIGHT_GRAY_WOOL);
-		lst.add(Blocks.CYAN_WOOL);
-		lst.add(Blocks.PURPLE_WOOL);
-		lst.add(Blocks.BLUE_WOOL);
-		lst.add(Blocks.BROWN_WOOL);
-		lst.add(Blocks.GREEN_WOOL);
-		lst.add(Blocks.RED_WOOL);
-		lst.add(Blocks.BLACK_WOOL);
-		
-		lst.add(Blocks.WHITE_CONCRETE);
-		lst.add(Blocks.ORANGE_CONCRETE);
-		lst.add(Blocks.MAGENTA_CONCRETE);
-		lst.add(Blocks.LIGHT_BLUE_CONCRETE);
-		lst.add(Blocks.YELLOW_CONCRETE);
-		lst.add(Blocks.LIME_CONCRETE);
-		lst.add(Blocks.PINK_CONCRETE);
-		lst.add(Blocks.GRAY_CONCRETE);
-		lst.add(Blocks.LIGHT_GRAY_CONCRETE);
-		lst.add(Blocks.CYAN_CONCRETE);
-		lst.add(Blocks.PURPLE_CONCRETE);
-		lst.add(Blocks.BLUE_CONCRETE);
-		lst.add(Blocks.BROWN_CONCRETE);
-		lst.add(Blocks.GREEN_CONCRETE);
-		lst.add(Blocks.RED_CONCRETE);
-		lst.add(Blocks.BLACK_CONCRETE);
-		
-		lst.add(Blocks.OBSIDIAN);
-		
-		lst.add(Blocks.NETHERRACK);
-		lst.add(Blocks.NETHER_BRICKS);
-		lst.add(Blocks.CALCITE);
-		lst.add(Blocks.BASALT);
-		lst.add(Blocks.AMETHYST_BLOCK);
-	});
+			{
+				lst.add(Blocks.STONE);
+				lst.add(Blocks.DIRT);
+				lst.add(Blocks.GRASS_BLOCK);
+				
+				lst.add(Blocks.OAK_PLANKS);
+				lst.add(Blocks.SPRUCE_PLANKS);
+				lst.add(Blocks.BIRCH_PLANKS);
+				lst.add(Blocks.JUNGLE_PLANKS);
+				lst.add(Blocks.ACACIA_PLANKS);
+				lst.add(Blocks.DARK_OAK_PLANKS);
+				lst.add(Blocks.MANGROVE_PLANKS);
+				lst.add(Blocks.CHERRY_PLANKS);
+				lst.add(Blocks.BAMBOO_PLANKS);
+				lst.add(Blocks.CRIMSON_PLANKS);
+				lst.add(Blocks.WARPED_PLANKS);
+				
+				lst.add(Blocks.IRON_BLOCK);
+				lst.add(Blocks.GOLD_BLOCK);
+				lst.add(Blocks.DIAMOND_BLOCK);
+				lst.add(Blocks.EMERALD_BLOCK);
+				lst.add(Blocks.LAPIS_BLOCK);
+				
+				lst.add(Blocks.WHITE_WOOL);
+				lst.add(Blocks.ORANGE_WOOL);
+				lst.add(Blocks.MAGENTA_WOOL);
+				lst.add(Blocks.LIGHT_BLUE_WOOL);
+				lst.add(Blocks.YELLOW_WOOL);
+				lst.add(Blocks.LIME_WOOL);
+				lst.add(Blocks.PINK_WOOL);
+				lst.add(Blocks.GRAY_WOOL);
+				lst.add(Blocks.LIGHT_GRAY_WOOL);
+				lst.add(Blocks.CYAN_WOOL);
+				lst.add(Blocks.PURPLE_WOOL);
+				lst.add(Blocks.BLUE_WOOL);
+				lst.add(Blocks.BROWN_WOOL);
+				lst.add(Blocks.GREEN_WOOL);
+				lst.add(Blocks.RED_WOOL);
+				lst.add(Blocks.BLACK_WOOL);
+				
+				lst.add(Blocks.WHITE_CONCRETE);
+				lst.add(Blocks.ORANGE_CONCRETE);
+				lst.add(Blocks.MAGENTA_CONCRETE);
+				lst.add(Blocks.LIGHT_BLUE_CONCRETE);
+				lst.add(Blocks.YELLOW_CONCRETE);
+				lst.add(Blocks.LIME_CONCRETE);
+				lst.add(Blocks.PINK_CONCRETE);
+				lst.add(Blocks.GRAY_CONCRETE);
+				lst.add(Blocks.LIGHT_GRAY_CONCRETE);
+				lst.add(Blocks.CYAN_CONCRETE);
+				lst.add(Blocks.PURPLE_CONCRETE);
+				lst.add(Blocks.BLUE_CONCRETE);
+				lst.add(Blocks.BROWN_CONCRETE);
+				lst.add(Blocks.GREEN_CONCRETE);
+				lst.add(Blocks.RED_CONCRETE);
+				lst.add(Blocks.BLACK_CONCRETE);
+				
+				lst.add(Blocks.OBSIDIAN);
+				
+				lst.add(Blocks.NETHERRACK);
+				lst.add(Blocks.NETHER_BRICKS);
+				lst.add(Blocks.CALCITE);
+				lst.add(Blocks.BASALT);
+				lst.add(Blocks.AMETHYST_BLOCK);
+			}
+	);
 	
 	public ItemMicroblock(Item.Properties props)
 	{
@@ -126,7 +123,7 @@ public class ItemMicroblock
 		placement = mbt.getPlacementGrid().pickPlacement(player, hit, pos.equals(hit.getBlockPos()));
 		var data = mbt.createDataForPlacement(player, hit, pos.equals(hit.getBlockPos()));
 		state.setType(mbt, data)
-				.setMaterial(mat);
+		     .setMaterial(mat);
 		
 		if(placement != null && state.isValid())
 			return Optional.of(new PlacedPartConfiguration(PartDefinitionsHM.MICROBLOCK, new MicroblockPartDefinition.MicroblockConfiguration(state), placement));
@@ -140,11 +137,11 @@ public class ItemMicroblock
 			var ae2Facades = Resources.location("ae2", "whitelisted/facades");
 			
 			var entries = e.tags.getOrDefault(TagsHM.Blocks.MICROBLOCK_BLOCKLIST.location(), List.of())
-					.stream()
-					.map(TagLoader.EntryWithSource::entry)
-					.filter(t -> !t.isTag())
-					.map(TagEntry::getId)
-					.toList();
+			                    .stream()
+			                    .map(TagLoader.EntryWithSource::entry)
+			                    .filter(t -> !t.isTag())
+			                    .map(TagEntry::getId)
+			                    .toList();
 			
 			var forced = e.tags.computeIfAbsent(TagsHM.Blocks.MICROBLOCK_ALLOWLIST.location(), l -> new ArrayList<>());
 			var vals = e.tags.get(ae2Facades);
@@ -154,15 +151,14 @@ public class ItemMicroblock
 					if(val.entry().isTag() || !entries.contains(val.entry().getId()))
 						forced.addAll(vals);
 				
-				HammerMicroblocks.LOG.info("Added " + e.tags.get(ae2Facades).size() +
-										   " AE2 facade whitelisted blocks to our own microblock whitelist.");
+				HammerMicroblocks.LOG.info("Added {} AE2 facade whitelisted blocks to our own microblock whitelist.", e.tags.get(ae2Facades).size());
 			}
 			
-			HammerMicroblocks.LOG.info(
-					"Currently, we have " + forced.size() + " force-white-listed blocks to be slice-able: " +
+			HammerMicroblocks.LOG.info("Currently, we have {} force-white-listed blocks to be slice-able: {}",
+					forced.size(),
 					forced.stream()
-							.map(e0 -> e0.entry().toString())
-							.collect(Collectors.joining(", ", "[", "]"))
+					      .map(e0 -> e0.entry().toString())
+					      .collect(Collectors.joining(", ", "[", "]"))
 			);
 		}
 	}

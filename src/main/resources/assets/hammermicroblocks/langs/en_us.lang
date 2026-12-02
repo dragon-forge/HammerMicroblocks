@@ -31,6 +31,9 @@ microblock_type.hammermicroblocks.cover_corner=Cover Corner
 item.hammermicroblocks.microblock=Microblock
 item.hammermicroblocks.microblock_formatted=%s (%s)
 
+item.hammermicroblocks.microblock_picker=Microblock Picker
+item.hammermicroblocks.microblock_picker.desc=Creative Mode Only
+
 item.hammermicroblocks.gold_saw=Gold Saw
 item.hammermicroblocks.granite_saw=Granite Saw
 item.hammermicroblocks.iron_saw=Iron Saw

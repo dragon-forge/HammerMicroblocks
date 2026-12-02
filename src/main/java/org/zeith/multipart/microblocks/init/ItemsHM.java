@@ -22,6 +22,9 @@ public interface ItemsHM
 	@RegistryName("netherite_saw")
 	ItemSaw NETHERITE_SAW = new ItemSaw(4, Tiers.NETHERITE, 4, 0F, new Item.Properties());
 	
+	@RegistryName("microblock_picker")
+	ItemMicroblockPicker MICROBLOCK_PICKER = new ItemMicroblockPicker(new Item.Properties());
+	
 	@RegistryName("microblock")
 	ItemMicroblock MICROBLOCK = new ItemMicroblock(new Item.Properties());
 }

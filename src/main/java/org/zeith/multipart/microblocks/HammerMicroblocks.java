@@ -1,21 +1,16 @@
 package org.zeith.multipart.microblocks;
 
 import net.minecraft.core.Registry;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.*;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
-import net.neoforged.neoforge.registries.RegistryBuilder;
-import org.apache.logging.log4j.LogManager;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.zeith.api.registry.RegistryMapping;
+import org.slf4j.*;
+import org.zeith.api.registry.MappedRegistryBuilder;
 import org.zeith.hammerlib.api.items.CreativeTab;
 import org.zeith.hammerlib.core.adapter.LanguageAdapter;
 import org.zeith.hammerlib.proxy.HLConstants;
-import org.zeith.hammerlib.util.CommonMessages;
 import org.zeith.hammerlib.util.mcf.Resources;
 import org.zeith.multipart.microblocks.api.MicroblockType;
 import org.zeith.multipart.microblocks.init.ItemsHM;
@@ -34,19 +29,12 @@ public class HammerMicroblocks
 			builder -> builder
 					.icon(() -> new ItemStack(ItemsHM.DIAMOND_SAW))
 					.withTabsBefore(HLConstants.HL_TAB.id())
-					.displayItems((parameters, output) ->
-					{
-					
-					})
 	);
 	
 	public HammerMicroblocks(IEventBus modBus)
 	{
-		CommonMessages.printMessageOnIllegalRedistribution(HammerMicroblocks.class,
-				LogManager.getLogger(HammerMicroblocks.class),
-				"HammerMicroblocks",
-				"https://www.curseforge.com/minecraft/mc-mods/hammer-microblocks"
-		);
+		GradleBuild.construct(getClass());
+		modBus.addListener(GradleBuild::fingerprint);
 		
 		LanguageAdapter.registerMod(MOD_ID);
 		
@@ -55,7 +43,7 @@ public class HammerMicroblocks
 	
 	private void newRegistries(NewRegistryEvent e)
 	{
-		RegistryMapping.report(MicroblockType.class, MICROBLOCK_TYPE_REGISTRY = e.create(new RegistryBuilder<>(MICROBLOCK_TYPE).sync(false)), false);
+		MICROBLOCK_TYPE_REGISTRY = e.create(new MappedRegistryBuilder<>(MicroblockType.class, MICROBLOCK_TYPE).sync(false));
 	}
 	
 	public static ResourceLocation id(String path)

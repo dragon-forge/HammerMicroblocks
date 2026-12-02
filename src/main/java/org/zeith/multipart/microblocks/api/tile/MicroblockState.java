@@ -1,20 +1,19 @@
 package org.zeith.multipart.microblocks.api.tile;
 
+import com.google.common.util.concurrent.Runnables;
 import lombok.Getter;
-import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.util.INBTSerializable;
+import org.jetbrains.annotations.NotNull;
 import org.zeith.hammerlib.util.mcf.Resources;
 import org.zeith.multipart.microblocks.HammerMicroblocks;
-import org.zeith.multipart.microblocks.api.MicroblockData;
-import org.zeith.multipart.microblocks.api.MicroblockType;
+import org.zeith.multipart.microblocks.api.*;
 import org.zeith.multipart.microblocks.init.ItemsHM;
 
 import java.util.Objects;
@@ -22,6 +21,9 @@ import java.util.Objects;
 public class MicroblockState
 		implements INBTSerializable<CompoundTag>
 {
+	@NotNull
+	protected final Runnable setChanged;
+	
 	@Getter
 	protected MicroblockType type;
 	
@@ -32,6 +34,12 @@ public class MicroblockState
 	
 	public MicroblockState()
 	{
+		this(Runnables.doNothing());
+	}
+	
+	public MicroblockState(@NotNull Runnable setChanged)
+	{
+		this.setChanged = setChanged;
 	}
 	
 	public boolean isValid()
@@ -43,12 +51,14 @@ public class MicroblockState
 	{
 		this.type = type;
 		this.data = data;
+		this.setChanged.run();
 		return this;
 	}
 	
 	public MicroblockState setMaterial(ItemStack material)
 	{
 		this.material = material.getItem();
+		this.setChanged.run();
 		return this;
 	}
 	
@@ -57,6 +67,7 @@ public class MicroblockState
 		this.type = state.type;
 		this.data = state.data;
 		this.material = state.material;
+		this.setChanged.run();
 	}
 	
 	public ItemStack asStack()
@@ -89,7 +100,8 @@ public class MicroblockState
 			this.data = this.type.createEmptyData();
 			if(this.data != null) this.data.deserializeNBT(provider, tag.getCompound("Data"));
 		}
-		this.material = provider.lookupOrThrow(Registries.ITEM)
+		this.material = provider
+				.lookupOrThrow(Registries.ITEM)
 				.get(ResourceKey.create(Registries.ITEM, Resources.location(tag.getString("Id"))))
 				.map(Holder.Reference::value)
 				.orElseThrow();
