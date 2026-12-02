@@ -1,11 +1,11 @@
 # Mod Info
-mod_version=21.0.2
-build_candidate=false
+mod_version=21.1.3
+build_candidate=true
 
 # Mod dependencies (jei is not a requirement, but HammerLib is)
-hl_version=21.0.6
-hmp_version=21.0.2
-jei_version=19.0.0.1
+hl_version=21.1.32
+hmp_version=21.1.3
+jei_version=19.70.0.469
 
 # Persistent mod info
 mod_id=hammermicroblocks
@@ -13,21 +13,13 @@ archive_name=HammerMicroblocks
 mod_name=HammerMicroblocks
 mod_description=Adds smaller cut versions of various solid blocks for Hammer Multipart.
 mod_authors=Zeitheron
-mod_license=All Rights Reserved
+mod_sources=https://www.curseforge.com/projects/267263 https://modrinth.com/project/61kgjt4z
 mod_credits=None
 issue_tracker_url=https://github.com/dragon-forge/HammerMicroblocks/issues
 
 # Maven Info
+base_mod_package=org.zeith.multipart.microblocks
 maven_group=org.zeith.multipart
-maven_url=file:///R:/
-
-# MC Info
-mc_version=1.21
-mc_range=[1.21,1.22)
-forge_version=21.0.14-beta
-forge_range=[21.0.14-beta,)
-javafml_range=[2.0,)
-mc_user=Zeitheron,63fa4c485b5640809727d5d59663e603
 
 # Misc Info
 java=21
